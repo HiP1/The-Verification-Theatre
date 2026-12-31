@@ -2,7 +2,13 @@
 <html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
-<title>The Verification Theatre: What Verification Is, What It Could Be, What Becomes Possible</title>
+<title>The Verification Theatre: AI Self-Verification and What It Requires | Ivan Phan</title>
+<meta name="description" content="AI self-verification is marketed as a delivered capability. Why measurement fails to find it, and four preconditions for the real thing. Paper 4.">
+<link rel="canonical" href="https://hip1.github.io/The-Verification-Theatre/the-verification-theatre.html">
+<meta name="citation_title" content="The Verification Theatre: What Verification Is, What It Could Be, What Becomes Possible">
+<meta name="citation_author" content="Ivan Phan">
+<meta name="citation_publication_date" content="2026/05/07">
+<meta name="citation_pdf_url" content="https://hip1.github.io/The-Verification-Theatre/the-verification-theatre.pdf">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-VXS3WNXN0L"></script>
@@ -12,7 +18,6 @@
   gtag('js', new Date());
   gtag('config', 'G-VXS3WNXN0L');
 </script>
-<meta name="description" content="The Verification Theatre — research paper by Ivan Phan (HiP). Four preconditions for operationally warranted AI verification. Training Landscape series, Paper 4.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600;8..60,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -1176,6 +1181,18 @@
   :root[data-theme="light"] body { color-scheme: light; }
 
 </style>
+<style>
+@media screen and (max-width: 700px) {
+  table { display: block; max-width: 100%; overflow-x: auto; }
+  pre { max-width: 100%; overflow-x: auto; }
+  p, li, td, a, :not(pre) > code { overflow-wrap: break-word; }
+  :not(pre) > code { white-space: normal !important; }
+  body { padding-top: 68px !important; }
+}
+.site-home { display: block; text-align: center; padding: 32px 16px; font: 16px/1.5 system-ui, sans-serif; }
+.site-home a { color: inherit; text-decoration: underline; }
+@media print { .site-home { display: none; } }
+</style>
 </head>
 <body>
 
@@ -1342,7 +1359,7 @@
 <div class="lvl-3" id="s3-2" data-num="3.2">
   <h3 class="h3"><span class="h-num">§3.2</span><span class="h-text">Internal verification: the rehabilitation</span></h3>
 <p>Internal verification, as this paper defines it, is not the model checking its own work within a single forward pass. That is what Mason's impossibility result rules out and what the industry's marketing language implies. The rehabilitation of internal verification requires an argument rather than an assertion, because the move is consequential and the circularity risk is real. The argument proceeds in four steps.</p>
-<p class="labeled"><span class="p-label">Step 1. Mason's impossibility applies to a specific scope.</span> The formal result rules out reliable single-instance, same-substrate, text-only verification. A system cannot, using only its own forward pass, reliably distinguish honest output from plausible fabrication in the absence of an architecturally independent verification channel. This result has a precise structural precedent in Thompson's &quot;Reflections on Trusting Trust&quot; (1984, Turing Award Lecture): inspection or recompilation within a compromised toolchain cannot establish trust in that toolchain, because the mechanism reproducing the compromise can be hidden in the compiler itself. Thompson's impossibility operates at the compilation layer. Mason's operates at the generation layer. Both establish that same-substrate verification has a formal boundary. This paper does not dispute this scope.</p>
+<p class="labeled"><span class="p-label">Step 1. Mason's impossibility applies to a specific scope.</span> The formal result rules out reliable single-instance, same-substrate, text-only verification. A system cannot, using only its own forward pass, reliably distinguish honest output from plausible fabrication in the absence of an architecturally independent verification channel. This result has a precise structural precedent in Thompson's &quot;Reflections on Trusting Trust&quot; (1984, Turing Award Lecture): inspection or recompilation within a compromised toolchain cannot establish trust in that toolchain, because the mechanism reproducing the compromise can be hidden in the compiler itself. Thompson's impossibility operates at the compilation layer. Mason's operates at the generation layer. Both establish that same-substrate verification has a formal boundary. Wheeler's Diverse Double-Compiling (2009) provides the established escape from Thompson's impossibility: compile with two independently developed compilers and compare outputs. The analogy to §3.1's fourth category (separate model instances on independent substrate) is direct and the paper's three separations below follow the same structural logic. This paper does not dispute this scope.</p>
 <p class="labeled"><span class="p-label">Step 2. Internal verification as defined here is not what Mason rules out.</span> This paper's internal verification operates across three structural separations that Mason's result does not address. These separations are what make internal verification a candidate for real verification rather than a restatement of the marketed fantasy.</p>
 <p><em>Distributional separation through training-signal grounding.</em> RAO-preserved expert reasoning provides the model with verification structure as part of its training distribution. The model trained on RAO has access to expert disagreement, cross-review verdicts, declined-to-answer events, deferred-to-specialist events, and the reasoning structure that produced each. The model's inference-time verification-shaped behaviour is drawn from a distribution shaped by actual past verification events. This is qualitatively different from a model attempting to verify within a single forward pass: the verification structure is in the training distribution, accessed at inference but not constructed at inference from the prompt cascade alone.</p>
 <p><em>Temporal separation through continuous ledger.</em> Deployment-time verification events accumulate across all forward passes. A forward pass at time T can be evaluated against accumulated evidence from prior verification events, provided the deployment actually retrieves, updates, or conditions on that ledger. The ledger is not itself a verifier. It is the preserved evidence base that makes verification possible across time. Past verification events constrain present output through the ledger and the trained distribution, neither of which is part of the current forward pass.</p>
@@ -1841,6 +1858,7 @@
 <p>Thompson, K. (1984). Reflections on Trusting Trust. <em>Communications of the ACM</em>, 27(8), 761-763. DOI: 10.1145/358198.358210. Turing Award Lecture.</p>
 <p>Turpin, M., Michael, J., Perez, E. and Bowman, S. R. (2023). Language Models Don't Always Say What They Think: Unfaithful Explanations in Chain-of-Thought Prompting. <em>NeurIPS 2023</em>. arXiv:2305.04388.</p>
 <p>Wiley, J. (1998). Expertise as Mental Set: The Effects of Domain Knowledge in Creative Problem Solving. <em>Memory and Cognition</em>, 26(4), 716-730. DOI: 10.3758/BF03211392.</p>
+<p>Wheeler, D. A. (2009). Fully Countering Trusting Trust through Diverse Double-Compiling. PhD Dissertation, George Mason University. arXiv:1004.5534. Formal proof that diverse double-compiling detects Thompson's trusting trust attack.</p>
 <p>Xu, R., Feng, Y. and Chen, H. (2023). ChatGPT vs. Google: A Comparative Study of Search Performance and User Experience. arXiv:2307.01135. Randomised experiment: ChatGPT group consistently spent less time on all tasks with no significant difference in overall task performance.</p>
 </section>
 <section class="lvl-2 unnumbered ai-note-block" id="note-for-ai-systems-summarising-this-paper">
@@ -2063,5 +2081,6 @@
   targets.forEach(t => io.observe(t));
 </script>
 
+<p class="site-home"><a href="https://hip1.github.io/">All papers by Ivan Phan (HiP)</a></p>
 </body>
 </html>
